@@ -1,24 +1,25 @@
-import { useState } from "react";
-import ConnectWallet from "./components/ConnectWallet";
-import RegisterForm from "./components/RegisterForm";
+import {AuthProvider} from './context/AuthContext';
+import { BrowserRouter ,Routes, Route, Navigate} from "react-router-dom";
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import Home from './pages/Home';
 
-function App() {
-  const [account, setAccount] = useState<string | null>(null);
+
+
+export default function App() {
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Drift Blockchain App</h1>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/login" />} />
 
-      {!account ? (
-        <ConnectWallet onConnect={setAccount} />
-      ) : (
-        <>
-          <p>Connected: {account}</p>
-          <RegisterForm account={account} />
-        </>
-      )}
-    </div>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/home" element={<Home/>}/>
+          <Route path="/" element={<LoginPage />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
-
-export default App;

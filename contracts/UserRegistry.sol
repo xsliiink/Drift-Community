@@ -9,15 +9,23 @@ contract UserRegistry {
 
     // mapping внутри контракта
     mapping(address => User) private users;
+    mapping(address => bool) public isRegistered;
 
     // событие
     event UserRegistered(address indexed account, string username);
 
     // функция регистрации
     function registerUser(string calldata username) public {
+        require(!isRegistered[msg.sender], "User already registered");
+        //Запрещает повторно регистрировать одного и того же пользователя
         require(bytes(username).length > 0, "Username required");
+
         users[msg.sender] = User(username, msg.sender);
+
+        isRegistered[msg.sender] = true;
+
         emit UserRegistered(msg.sender, username);
+
     }
 
     // getter для фронта
